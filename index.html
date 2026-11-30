@@ -1,0 +1,2400 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>臺灣合規兒少、青少年與收出養慈善機構｜發票捐贈與助養查核總表</title>
+  <!-- 導入幾何無襯線與繁體中文標準字體，並設完整系統無襯線字體備援（零外部 JS CDN 依賴） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. 設計系統變數（復刻原始備份版暖石色調與高對比層次，零外部腳本依賴）
+       ========================================================================== */
+    :root {
+      --bg-page: #fafaf9;
+      --bg-card: #ffffff;
+      --bg-muted: #f5f5f4;
+      --border-stone: #e7e5e4;
+      --border-input: #d6d3d1;
+
+      --text-primary: #1c1917;
+      --text-secondary: #44403c;
+      --text-muted: #78716c;
+
+      --teal-700: #0f766e;
+      --teal-800: #115e59;
+      --teal-50: #f0fdfa;
+      --teal-100: #ccfbf1;
+      --teal-200: #99f6e4;
+      --teal-300: #5eead4;
+
+      --rose-700: #be123c;
+      --rose-50: #fff1f2;
+      --rose-100: #ffe4e6;
+      --rose-200: #fecdd3;
+      --rose-300: #fda4af;
+
+      --amber-700: #b45309;
+      --amber-800: #92400e;
+      --amber-50: #fffbeb;
+      --amber-100: #fef3c7;
+      --amber-200: #fde68a;
+      --amber-300: #fcd34d;
+
+      --indigo-700: #3730a3;
+      --indigo-50: #eef2ff;
+      --indigo-100: #e0e7ff;
+      --indigo-200: #c7d2fe;
+      --indigo-300: #a5b4fc;
+
+      --charcoal-800: #1e293b;
+
+      --warn-bg: #fefce8;
+      --warn-border: #fde047;
+      --warn-text: #854d0e;
+
+      --fact-bg: #f0f7ff;
+      --fact-border: #bae6fd;
+      --fact-text: #0c4a6e;
+      --fact-title: #075985;
+
+      --radius-xl: 16px;
+      --radius-lg: 14px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 2px rgba(28, 25, 23, 0.04);
+      --shadow-md: 0 6px 18px -4px rgba(28, 25, 23, 0.07);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    /* 自然流式版面：避免鎖死 100vh 或 overflow: hidden，完美相容 Google Sites 內嵌 iframe */
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: "Plus Jakarta Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 16px 56px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 32px 24px 68px;
+      }
+    }
+
+    /* ==========================================================================
+       2. 頂部標題區與三格統計看板（復刻截圖 1 佈局）
+       ========================================================================== */
+    .hero-header {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 920px) {
+      .hero-header {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 28px;
+      }
+    }
+
+    .hero-text {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .hero-title {
+      margin: 0 0 8px;
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+    }
+
+    @media (min-width: 768px) {
+      .hero-title {
+        font-size: 1.68rem;
+      }
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .hl-rose {
+      color: var(--rose-700);
+      font-weight: 700;
+    }
+
+    .hl-teal {
+      color: var(--teal-700);
+      font-weight: 700;
+    }
+
+    /* 右側三張白色圓角統計小卡 */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 920px) {
+      .kpi-grid {
+        width: 396px;
+        gap: 12px;
+      }
+    }
+
+    .kpi-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-lg);
+      padding: 12px 10px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    @media (min-width: 768px) {
+      .kpi-card {
+        padding: 14px 14px;
+      }
+    }
+
+    .kpi-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    @media (min-width: 768px) {
+      .kpi-value {
+        font-size: 1.8rem;
+      }
+    }
+
+    .kpi-unit {
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-left: 2px;
+    }
+
+    .kpi-teal { color: var(--teal-700); }
+    .kpi-rose { color: var(--rose-700); }
+    .kpi-dark { color: var(--text-primary); }
+
+    .kpi-sub {
+      margin-top: 4px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .kpi-sub-amber {
+      color: var(--amber-700);
+    }
+
+    /* ==========================================================================
+       3. 可摺疊「四種收養／助養制度差異與動態風險控管提醒」卡片
+       ========================================================================== */
+    .guide-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-xl);
+      padding: 18px 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .guide-card {
+        padding: 20px 24px;
+      }
+    }
+
+    .guide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .guide-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .guide-accent-bar {
+      width: 4px;
+      height: 18px;
+      background-color: #d97706;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .guide-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .btn-toggle-guide {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 6px 12px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-toggle-guide:hover {
+      background-color: var(--bg-muted);
+    }
+
+    .guide-body {
+      margin-top: 16px;
+    }
+
+    .guide-body.is-collapsed {
+      display: none;
+    }
+
+    .system-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .system-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .system-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .sys-box {
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .sys-box.is-rose {
+      background-color: var(--rose-50);
+      border: 1px solid var(--rose-200);
+    }
+
+    .sys-box.is-amber {
+      background-color: var(--amber-50);
+      border: 1px solid var(--amber-200);
+    }
+
+    .sys-box.is-indigo {
+      background-color: var(--indigo-50);
+      border: 1px solid var(--indigo-200);
+    }
+
+    .sys-box.is-teal {
+      background-color: var(--teal-50);
+      border: 1px solid var(--teal-200);
+    }
+
+    .sys-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sys-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+
+    .sys-badge.is-rose {
+      background-color: var(--rose-100);
+      color: var(--rose-700);
+      border: 1px solid var(--rose-300);
+    }
+
+    .sys-badge.is-amber {
+      background-color: var(--amber-100);
+      color: var(--amber-700);
+      border: 1px solid var(--amber-300);
+    }
+
+    .sys-badge.is-indigo {
+      background-color: var(--indigo-100);
+      color: var(--indigo-700);
+      border: 1px solid var(--indigo-300);
+    }
+
+    .sys-badge.is-teal {
+      background-color: var(--teal-100);
+      color: var(--teal-700);
+      border: 1px solid var(--teal-300);
+    }
+
+    .sys-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .sys-count.is-rose { color: var(--rose-700); }
+    .sys-count.is-amber { color: var(--amber-700); }
+    .sys-count.is-indigo { color: var(--indigo-700); }
+    .sys-count.is-teal { color: var(--teal-700); }
+
+    .sys-desc {
+      margin: 0;
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .sys-foot {
+      padding-top: 8px;
+      border-top: 1px solid rgba(28, 25, 23, 0.08);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    /* 動態風險控管提醒淡黃色橫幅 */
+    .risk-banner {
+      margin-top: 14px;
+      background-color: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      font-size: 0.82rem;
+      color: var(--warn-text);
+      line-height: 1.6;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+    }
+
+    .risk-banner-icon {
+      flex-shrink: 0;
+      font-size: 1rem;
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       4. 篩選控制列（分段膠囊頁籤、搜尋框、三色核取膠囊、雙下拉選單）
+       ========================================================================== */
+    .controls-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-xl);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    @media (min-width: 768px) {
+      .controls-card {
+        padding: 18px 22px;
+      }
+    }
+
+    /* 分段膠囊頁籤 */
+    .view-tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-md);
+      padding: 5px;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .view-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .view-tab-btn:hover {
+      color: var(--text-primary);
+      background-color: rgba(255, 255, 255, 0.7);
+    }
+
+    .view-tab-btn.is-active {
+      background-color: var(--teal-700);
+      color: #ffffff;
+      box-shadow: 0 1px 3px rgba(15, 118, 110, 0.25);
+    }
+
+    /* 全寬搜尋框 */
+    .search-box {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 38px 10px 38px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .search-input:focus {
+      background-color: #ffffff;
+      border-color: var(--teal-700);
+    }
+
+    .btn-clear-search {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background-color: #e7e5e4;
+      color: var(--text-primary);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-clear-search.is-visible {
+      display: inline-flex;
+    }
+
+    /* 三個色彩邊框核取方塊膠囊 + 右側即時計數 */
+    .pills-status-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chk-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: filter 0.15s ease;
+    }
+
+    .chk-pill:hover {
+      filter: brightness(0.98);
+    }
+
+    .chk-pill input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      margin: 0;
+      cursor: pointer;
+    }
+
+    .chk-pill.is-teal {
+      background-color: var(--teal-50);
+      border: 1px solid var(--teal-300);
+      color: var(--teal-800);
+    }
+
+    .chk-pill.is-teal input { accent-color: var(--teal-700); }
+
+    .chk-pill.is-rose {
+      background-color: var(--rose-50);
+      border: 1px solid var(--rose-300);
+      color: var(--rose-700);
+    }
+
+    .chk-pill.is-rose input { accent-color: var(--rose-700); }
+
+    .chk-pill.is-amber {
+      background-color: var(--amber-50);
+      border: 1px solid var(--amber-300);
+      color: var(--amber-800);
+    }
+
+    .chk-pill.is-amber input { accent-color: var(--amber-700); }
+
+    .live-status-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .live-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--teal-700);
+      margin-right: 5px;
+    }
+
+    .live-count-strong {
+      color: var(--teal-700);
+      font-weight: 800;
+    }
+
+    /* 雙下拉選單與重設按鈕列 */
+    .selects-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .selects-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .styled-select {
+      font-family: inherit;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-input);
+      border-radius: 10px;
+      padding: 8px 12px;
+      cursor: pointer;
+      max-width: 100%;
+    }
+
+    .styled-select:focus {
+      outline: none;
+      border-color: var(--teal-700);
+    }
+
+    .btn-reset {
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background-color: #ffffff;
+      border: 1px solid var(--border-input);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-reset:hover {
+      background-color: var(--bg-muted);
+      color: var(--text-primary);
+    }
+
+    /* ==========================================================================
+       5. 分組區塊與機構卡片網格（雙欄響應式，優等卡片青綠外框＋底部微薄荷漸層）
+       ========================================================================== */
+    .group-section {
+      margin-bottom: 30px;
+    }
+
+    .group-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border-stone);
+    }
+
+    .group-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .group-count-badge {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--teal-700);
+      background-color: var(--teal-50);
+      border: 1px solid var(--teal-200);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 860px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+    }
+
+    /* 一般機構卡片 */
+    .inst-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+      word-break: break-word;
+    }
+
+    .inst-card:hover {
+      border-color: #a8a29e;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* 衛福部聯合評鑑優等機構專屬卡片外框與微薄荷漸層（復刻截圖 3 右側卡片） */
+    .inst-card.is-excellent {
+      border: 1.5px solid var(--teal-300);
+      background: linear-gradient(180deg, #ffffff 68%, #f0fdfa 100%);
+    }
+
+    .inst-card.is-excellent:hover {
+      border-color: var(--teal-700);
+    }
+
+    .card-main {
+      padding: 18px 20px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* 卡片頂部資訊列：左側 #01 + 縣市區 + 距離膠囊；右側服務類別標籤 */
+    .card-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .card-top-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .rank-num {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #94a3b8;
+      margin-right: 2px;
+    }
+
+    .district-pill {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background-color: var(--bg-muted);
+      border: 1px solid var(--border-stone);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .distance-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--teal-700);
+      background-color: var(--teal-50);
+      border: 1px solid var(--teal-200);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .category-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-stone);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    /* 機構名稱 */
+    .card-title {
+      margin: 2px 0 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.4;
+    }
+
+    /* 官方評等徽章（優等為深炭灰底白字；其餘為暖琥珀色外框標籤，復刻截圖 3） */
+    .rating-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .rating-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: var(--radius-sm);
+      line-height: 1.35;
+    }
+
+    .rating-badge.is-excellent {
+      background-color: var(--charcoal-800);
+      color: #ffffff;
+      border: 1px solid var(--charcoal-800);
+    }
+
+    .rating-badge.is-standard {
+      background-color: var(--amber-50);
+      color: var(--amber-700);
+      border: 1px solid var(--amber-300);
+    }
+
+    /* 助養／收養制度與能見度標籤列 */
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vis-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+
+    .vis-badge.is-low {
+      background-color: var(--amber-50);
+      color: var(--amber-700);
+      border: 1px solid var(--amber-300);
+    }
+
+    .vis-badge.is-normal {
+      background-color: #f8fafc;
+      color: #475569;
+      border: 1px solid #cbd5e1;
+    }
+
+    /* 精簡一句話服務敘述 */
+    .card-desc {
+      margin: 2px 0 0;
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* 動態風控備註（淡黃警告框，復刻截圖 2 兒盟卡片） */
+    .card-risk-box {
+      background-color: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.81rem;
+      color: var(--warn-text);
+      line-height: 1.55;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    /* 公開事實佐證備註（中性灰藍提示框，僅限具備確定公開事實佐證之 4 間機構） */
+    .card-fact-box {
+      background-color: var(--fact-bg);
+      border: 1px solid var(--fact-border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.81rem;
+      color: var(--fact-text);
+      line-height: 1.55;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .callout-icon {
+      flex-shrink: 0;
+      line-height: 1.4;
+    }
+
+    /* ==========================================================================
+       6. 卡片底部雙層愛心碼與複製按鈕設計（復刻截圖 2 & 3）
+       ========================================================================== */
+    .card-footer {
+      padding: 13px 20px 16px;
+      border-top: 1px solid var(--border-stone);
+      background-color: rgba(250, 250, 249, 0.72);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .inst-card.is-excellent .card-footer {
+      border-top-color: var(--teal-200);
+      background-color: rgba(240, 253, 250, 0.78);
+    }
+
+    /* 上層：圓角愛心碼顯示框群組 */
+    .code-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .code-display-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background-color: #ffffff;
+      border: 1px solid var(--teal-300);
+      border-radius: 10px;
+      padding: 5px 12px;
+      box-shadow: 0 1px 1px rgba(15, 118, 110, 0.05);
+    }
+
+    .code-pill-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .code-pill-num {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--teal-700);
+      letter-spacing: 0.03em;
+    }
+
+    .no-code-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+    }
+
+    .no-code-label {
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .no-code-pill {
+      display: inline-block;
+      background-color: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      color: #64748b;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    /* 下層：深青色「複製愛心碼」與磚橘色「複製法人全名」圓角按鈕 */
+    .action-btns-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-action-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 15px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-action-copy svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+
+    .btn-teal-solid {
+      background-color: var(--teal-700);
+      color: #ffffff;
+      border: 1px solid var(--teal-700);
+    }
+
+    .btn-teal-solid:hover {
+      background-color: var(--teal-800);
+      border-color: var(--teal-800);
+    }
+
+    .btn-orange-solid {
+      background-color: var(--amber-700);
+      color: #ffffff;
+      border: 1px solid var(--amber-700);
+      border-radius: 10px;
+    }
+
+    .btn-orange-solid:hover {
+      background-color: var(--amber-800);
+      border-color: var(--amber-800);
+    }
+
+    .btn-ghost-corp {
+      background-color: #ffffff;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-input);
+    }
+
+    .btn-ghost-corp:hover {
+      background-color: var(--bg-muted);
+      color: var(--text-primary);
+    }
+
+    .btn-action-copy.is-copied {
+      background-color: #15803d;
+      border-color: #15803d;
+      color: #ffffff;
+    }
+
+    /* ==========================================================================
+       7. 完整總表檢視（響應式橫向可捲動表格）
+       ========================================================================== */
+    .table-wrapper {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-xl);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      min-width: 820px;
+    }
+
+    .summary-table th {
+      background-color: var(--bg-muted);
+      color: var(--text-primary);
+      font-weight: 800;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-stone);
+      white-space: nowrap;
+    }
+
+    .summary-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-stone);
+      vertical-align: top;
+      color: var(--text-secondary);
+    }
+
+    .summary-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .summary-table tr:hover td {
+      background-color: #fafaf9;
+    }
+
+    /* 空狀態與底部 Toast */
+    .empty-state {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-stone);
+      border-radius: var(--radius-xl);
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(16px);
+      background-color: #1c1917;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 9999;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .page-footer {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border-stone);
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 1. 頂部標題與三格數據看板 -->
+    <header class="hero-header">
+      <div class="hero-text">
+        <h1 class="hero-title">臺灣合規兒少、青少年與收出養慈善機構｜發票捐贈與助養查核總表</h1>
+        <p class="hero-subtitle">
+          完整收錄全臺 <span class="hl-rose">8 家衛福部核准合法收出養媒合機構</span>與 <span class="hl-teal">14 間合規兒少安置／自立機構</span>（共 <strong>22 間</strong>），支援以<span class="hl-teal">高雄市三民區</span>為基準點的距離由近而遠排序、助養與收養制度篩選，以及愛心碼一鍵複製。
+        </p>
+      </div>
+
+      <div class="kpi-grid" aria-label="資料統計摘要">
+        <div class="kpi-card">
+          <div class="kpi-value kpi-teal tabular-nums">22<span class="kpi-unit">間</span></div>
+          <div class="kpi-sub kpi-sub-amber">16 間低能見度</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value kpi-rose tabular-nums">8<span class="kpi-unit">家</span></div>
+          <div class="kpi-sub">全臺衛福部核准</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-value kpi-dark tabular-nums">5<span class="kpi-unit">間</span></div>
+          <div class="kpi-sub">含 4 家收出養據點</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2. 可摺疊「四種收養／助養制度差異與動態風險控管提醒」卡片 -->
+    <section class="guide-card" aria-label="四種收養／助養制度差異與動態風險控管提醒">
+      <div class="guide-header">
+        <div class="guide-title-wrap">
+          <span class="guide-accent-bar" aria-hidden="true"></span>
+          <h2 class="guide-title">四種收養／助養制度差異與動態風險控管提醒</h2>
+        </div>
+        <button
+          type="button"
+          id="btn-toggle-guide"
+          class="btn-toggle-guide"
+          aria-expanded="true"
+          aria-controls="guide-body"
+        >
+          收合說明 ▲
+        </button>
+      </div>
+
+      <div id="guide-body" class="guide-body">
+        <div class="system-grid">
+          <!-- 粉紅卡 -->
+          <div class="sys-box is-rose">
+            <div>
+              <div class="sys-top">
+                <span class="sys-badge is-rose">🛡️ 法定收出養媒合許可</span>
+                <span class="sys-count is-rose">全臺僅 8 家</span>
+              </div>
+              <p class="sys-desc" style="margin-top:8px;">
+                依《兒童及少年收出養媒合服務者許可及管理辦法》由衛福部社家署核准，全臺僅 8 家合法機構，具備辦理正式收出養手續之法定資格。
+              </p>
+            </div>
+            <div class="sys-foot">南部 50km 內：勵馨、兒盟、小天使、善牧</div>
+          </div>
+
+          <!-- 暖黃卡 -->
+          <div class="sys-box is-amber">
+            <div>
+              <div class="sys-top">
+                <span class="sys-badge is-amber">● 個別認養人制</span>
+                <span class="sys-count is-amber">1 間採行</span>
+              </div>
+              <p class="sys-desc" style="margin-top:8px;">
+                可指定孩童年齡性別、透過社工轉交信件與預約探視，雙方真實聯絡資訊嚴格保密，認養金用於院童生活與教育支出。
+              </p>
+            </div>
+            <div class="sys-foot">代表機構：阿尼色弗兒童之家</div>
+          </div>
+
+          <!-- 靛藍卡 -->
+          <div class="sys-box is-indigo">
+            <div>
+              <div class="sys-top">
+                <span class="sys-badge is-indigo">● 分齡助養制</span>
+                <span class="sys-count is-indigo">1 間採行</span>
+              </div>
+              <p class="sys-desc" style="margin-top:8px;">
+                可勾選支持年齡層、嚴格保密不配對個人，避免受虐與失依兒少標籤化，可透過社工轉交關懷信件。
+              </p>
+            </div>
+            <div class="sys-foot">代表機構：藍迪兒童之家</div>
+          </div>
+
+          <!-- 薄荷綠卡 -->
+          <div class="sys-box is-teal">
+            <div>
+              <div class="sys-top">
+                <span class="sys-badge is-teal">● 去識別化群體助養</span>
+                <span class="sys-count is-teal">全數 22 間支援</span>
+              </div>
+              <p class="sys-desc" style="margin-top:8px;">
+                定期定額支持整體服務或特定專案（如出養前嬰幼兒照顧、青少年心理諮商與離院自立補助），兼顧隱私保護與資源彈性。
+              </p>
+            </div>
+            <div class="sys-foot">適用範圍：全部 22 間合規機構</div>
+          </div>
+        </div>
+
+        <!-- 下方淡黃色動態風險控管提醒橫幅 -->
+        <div class="risk-banner">
+          <span class="risk-banner-icon" aria-hidden="true">⚠️</span>
+          <div>
+            <strong>動態風險控管提醒：</strong>除衛福部定期評鑑與台灣公益團體自律聯盟財務檢核外，長期捐贈者或收養申請人仍應檢視近年度司法與主管機關專案稽查紀錄。例如名單中部分大型機構（如兒童福利聯盟）雖具備衛福部核准收出養媒合資格，但<strong>2024 年曾因委託保母案受衛福部專案稽查及限期改善</strong>，本表已於個別卡片標註相關客觀紀錄，供您參閱最新監督報告後審慎評估。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 多維度篩選控制列 -->
+    <section class="controls-card" aria-label="篩選與檢視模式控制列">
+      <!-- 分段膠囊頁籤 -->
+      <div class="view-tabs" role="tablist" aria-label="檢視模式切換">
+        <button type="button" class="view-tab-btn is-active" role="tab" aria-selected="true" data-view="distance">
+          依距離高雄由近而遠排序（預設）
+        </button>
+        <button type="button" class="view-tab-btn" role="tab" aria-selected="false" data-view="category">
+          依服務類別分組
+        </button>
+        <button type="button" class="view-tab-btn" role="tab" aria-selected="false" data-view="rating">
+          依官方評等分組
+        </button>
+        <button type="button" class="view-tab-btn" role="tab" aria-selected="false" data-view="table">
+          完整總表檢視
+        </button>
+      </div>
+
+      <!-- 全寬搜尋框 -->
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="text"
+          id="input-search"
+          class="search-input"
+          placeholder="搜尋機構名稱、縣市、距離、愛心碼..."
+          aria-label="搜尋機構名稱、縣市、距離或愛心碼"
+        />
+        <button type="button" id="btn-clear-search" class="btn-clear-search" aria-label="清除搜尋文字">×</button>
+      </div>
+
+      <!-- 三個色彩邊框核取方塊膠囊 + 即時計數 -->
+      <div class="pills-status-row">
+        <div class="checkbox-group">
+          <label class="chk-pill is-teal" for="chk-near">
+            <input type="checkbox" id="chk-near" />
+            <span>僅顯示高雄與南部鄰近機構（50 公里內）</span>
+          </label>
+
+          <label class="chk-pill is-rose" for="chk-adoption">
+            <input type="checkbox" id="chk-adoption" />
+            <span>僅顯示衛福部核准法定收出養機構（全臺 8 家）</span>
+          </label>
+
+          <label class="chk-pill is-amber" for="chk-low-vis">
+            <input type="checkbox" id="chk-low-vis" />
+            <span>僅顯示低能見度優先機構</span>
+          </label>
+        </div>
+
+        <div class="live-status-wrap" id="live-status">
+          <span><span class="live-dot"></span>目前顯示 <strong class="live-count-strong">22</strong> / 22 間機構</span>
+        </div>
+      </div>
+
+      <!-- 雙下拉選單與重設按鈕 -->
+      <div class="selects-row">
+        <div class="selects-group">
+          <select id="select-sponsorship" class="styled-select" aria-label="篩選助養／收養制度">
+            <option value="all">助養／收養制度：全部 (22)</option>
+            <option value="法定收出養媒合許可">法定收出養媒合許可 (8)</option>
+            <option value="個別認養人制">個別認養人制 (1)</option>
+            <option value="分齡助養制">分齡助養制 (1)</option>
+            <option value="去識別化群體助養">去識別化群體助養 (22)</option>
+          </select>
+
+          <select id="select-category" class="styled-select" aria-label="篩選服務類別">
+            <option value="all">服務類別：全部類別 (22)</option>
+            <option value="法定收出養媒合機構">法定收出養媒合機構 (8)</option>
+            <option value="偏鄉、離島與非六都安置">偏鄉、離島與非六都安置 (8)</option>
+            <option value="青少年專屬安置與自立">青少年專屬安置與自立 (4)</option>
+            <option value="六都都會與跨齡安置">六都都會與跨齡安置 (2)</option>
+          </select>
+        </div>
+
+        <button type="button" id="btn-reset" class="btn-reset">重設篩選</button>
+      </div>
+    </section>
+
+    <!-- 4. 主內容輸出區 -->
+    <main id="content-root" aria-live="polite"></main>
+
+    <footer class="page-footer">
+      <strong>發票捐贈綁定說明：</strong>開啟財政部「統一發票兌獎」APP 進入「捐贈專區」，具備專屬或總會愛心碼之機構可直接複製數字碼設定預設捐贈；標示「無短碼」之附設家園，請點擊「複製法人全名」並貼入 APP 搜尋欄進行綁定。
+    </footer>
+  </div>
+
+  <!-- 複製成功浮動提示 Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* 複製小圖示 SVG */
+      var COPY_ICON_SVG =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>' +
+          '<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>' +
+        '</svg>';
+
+      /* ========================================================================
+         1. 完整 22 間合規機構資料庫（依距高雄市三民區由近而遠排序，排除曾涉案之桃園少年之家）
+         ======================================================================== */
+      var INSTITUTIONS = [
+        {
+          rank: "#01",
+          fullName: "財團法人高雄市私立紅十字會育幼中心",
+          copyCorpName: "財團法人高雄市私立紅十字會育幼中心",
+          district: "高雄市三民區",
+          distanceKm: 2.1,
+          distanceText: "距三民區約 2.1 公里",
+          category: "六都都會與跨齡安置",
+          rating: "地方與聯合評鑑績優",
+          ratingGroup: "地方與聯合評鑑績優／自律聯盟檢核",
+          isExcellentRating: false,
+          sponsorshipSystem: "去識別化群體助養",
+          isLowVisibility: true,
+          visibilityLabel: "低能見度優先",
+          description: "高雄在地學齡兒少安置與課後心理輔導。",
+          loveCodes: [],
+          riskNote: "",
+          factNote: ""
+        },
+        {
+          rank: "#02",
+          fullName: "財團法人勵馨社會福利事業基金會（高雄分事務所）",
+          copyCorpName: "財團法人勵馨社會福利事業基金會",
+          district: "高雄市苓雅區",
+          distanceKm: 3.6,
+          distanceText: "距三民區約 3.6 公里",
+          category: "法定收出養媒合機構",
+          rating: "衛福部核准收出養媒合機構／自律聯盟會員",
+          ratingGroup: "衛福部核准收出養媒合機構",
+          isExcellentRating: false,
+          sponsorshipSystem: "法定收出養媒合許可",
+          isLowVisibility: false,
+          visibilityLabel: "能見度：全國知名度高，但南區收出養專案需專款關注",
+          description: "負責嘉義、臺南、高雄及屏東地區之國內收出養媒合與受暴婦幼支持。",
+          loveCodes: [
+            { label: "高雄分事務所", code: "19767831" },
+            { label: "總會", code: "9118595" }
+          ],
+          riskNote: "",
+          factNote: "公開事實佐證：公開倡議婚姻平權與多元家庭收養權益，官網收出養專區明確納入同性配偶收養諮詢與評估流程。"
+        },
+        {
+          rank: "#03",
+          fullName: "財團法人中華民國兒童福利聯盟文教基金會（南區辦事處）",
+          copyCorpName: "財團法人中華民國兒童福利聯盟基金會",
+          district: "高雄市左營區",
+          distanceKm: 3.7,
+          distanceText: "距三民區約 3.7 公里",
+          category: "法定收出養媒合機構",
+          rating: "衛福部核准收出養媒合機構／自律聯盟會員",
+          ratingGroup: "衛福部核准收出養媒合機構",
+          isExcellentRating: false,
+          sponsorshipSystem: "法定收出養媒合許可",
+          isLowVisibility: false,
+          visibilityLabel: "能見度：全國知名",
+          description: "國內收出養媒合、出養家庭支持與兒少權益倡議。",
+          loveCodes: [
+            { label: "愛心碼", code: "885521" }
+          ],
+          riskNote: "動態風控備註：2024 年曾因委託保母案受衛福部專案稽查及限期改善，建議參閱最新監督報告後審慎評估。",
+          factNote: "公開事實佐證：長期公開支持修法開放同性配偶共同收養無血緣子女，實務上受理並協助同性配偶收養申請。"
+        },
+        {
+          rank: "#04",
+          fullName: "財團法人高雄市私立小天使家園",
+          copyCorpName: "財團法人高雄市私立小天使家園",
+          district: "高雄市路竹區",
+          distanceKm: 26.5,
+          distanceText: "距三民區約 26.5 公里",
+          category: "法定收出養媒合機構",
+          rating: "衛福部核准收出養媒合機構／評鑑績優",
+          ratingGroup: "衛福部核准收出養媒合機構",
+          isExcellentRating: false,
+          sponsorshipSystem: "法定收出養媒合許可",
+          isLowVisibility: true,
+          visibilityLabel: "低能見度優先",
+          description: "南部少數專責 0 至 2 歲失依嬰幼兒安置與國內外收出養媒合機構。",
+          loveCodes: [
+            { label: "愛心碼", code: "99818" }
+          ],
+          riskNote: "",
+          factNote: "公開事實佐證：依現行法規受理同性配偶收養申請，近年亦曾參與並分享同志家庭成功收養媒合之實務經驗。"
+        },
+        {
+          rank: "#05",
+          fullName: "財團法人天主教善牧社會福利基金會（台南露晞服務中心）",
+          copyCorpName: "財團法人天主教善牧社會福利基金會",
+          district: "臺南市中西區",
+          distanceKm: 43.0,
+          distanceText: "距三民區約 43.0 公里",
+          category: "法定收出養媒合機構",
+          rating: "衛福部核准收出養媒合機構／自律聯盟會員",
+          ratingGroup: "衛福部核准收出養媒合機構",
+          isExcellentRating: false,
+          sponsorshipSystem: "法定收出養媒合許可",
+          isLowVisibility: false,
+          visibilityLabel: "能見度：全國知名度高，但雲嘉南收出養據點需專款關注",
+          description: "負責雲嘉南地區未婚懷孕婦女關懷、新生兒庇護與收出養媒合服務。",
+          loveCodes: [
+            { label: "總會", code: "8835" }
+          ],
+          riskNote: "",
+          factNote: ""
+        },
+        {
+          rank: "#06",
+          fullName: "財團法人高雄市私立基督教山地育幼院",
+          copyCorpName: "財團法人高雄市私立基督教山地育幼院",
+          district: "高雄市六龜區",
+          distanceKm: 58.0,
+          distanceText: "距三民區約 58.0 公里",
+          category: "偏鄉、離島與非六都安置",
+          rating: "地方與聯合評鑑績優",
+          ratingGroup: "地方與聯合評鑑績優／自律聯盟檢核",
+          isExcellentRating: false,
+          sponsorshipSystem: "去識別化群體助養",
+          isLowVisibility: false,
+          visibilityLabel: "能見度：偏鄉知名機構，仍需長期資源",
+          description: "深耕六龜偏鄉山區數十年，兼顧原鄉失依兒少安置與就學陪伴。",
+          loveCodes: [],
+          riskNote: "",
+          factNote: ""
+        },
+        {
+          rank: "#07",
+          fullName: "財團法人天主教會嘉義教區附設嘉義縣私立安仁家園",
+          copyCorpName: "財團法人天主教會嘉義教區",
+          district: "嘉義縣六腳鄉",
+          distanceKm: 98.0,
+          distanceText: "距三民區約 98.0 公里",
+          category: "偏鄉、離島與非六都安置",
+          rating: "衛福部聯合評鑑甲等",
+          ratingGroup: "衛福部聯合評鑑甲等",
+          isExcellentRating: false,
+          sponsorshipSystem: "去識別化群體助養",
+          isLowVisibility: true,
+          visibilityLabel: "低能見度優先",
+          description: "嘉義海線鄉村弱勢與失依兒少家庭式照顧及課後就學輔導。",
+          loveCodes: [],
+          riskNote: "",
+          factNote: ""
+        },
+        {
+          rank: "#08",
+          fullName: "財團法人雲林縣私立信義育幼院",
+          copyCorpName: "財團法人雲林縣私立信義育幼院",
+          district: "雲林縣西螺鎮",
+          distanceKm: 132.0,
+          distanceText: "距三民區約 132.0 公里",
+          category: "偏鄉、離島與非六都安置",
+          rating: "衛福部聯合評鑑甲等",
+          ratingGroup: "衛福部聯合評鑑甲等",
+          isExcellentRating: false,
+          sponsorshipSystem: "去識別化群體助養",
+          isLowVisibility: true,
+          visibilityLabel: "低能見度優先",
+          description: "承接雲林農業縣市失依與家庭變故兒少生活教養與品格培育。",
+          loveCodes: [],
+          riskNote: "",
+          factNote: ""
+        },
+        {
+          rank: "#09",
+          fullName: "財團法人台東縣私立阿尼色弗兒童之家",
+          copyCorpName: "財團法人台東縣私立阿尼色弗兒童之家",
+          district: "臺東縣卑南鄉",
+          distanceKm: 145.0,
+          distanceText: "距三民區約 145.0 公里",
+          category: "偏鄉、離島與非六都安置",
+          rating: "衛福部聯合評鑑優等",
+          ratingGroup: "衛福部聯合評鑑優等",
+          isExcellentRating: true,
+          sponsorshipSystem: "個別認養人制",
+          isLowVisibility: true,
+          visibilityLabel: "低能見度優先",
+          description: "花東偏鄉失依與原住民兒少安置，提供生活照顧至高中職就學輔導。",
+          loveCodes: [],
+          riskNote: "",
+          factNote: ""
+        },
+        {
+          rank: "#10",
+          fullName: "財團法人家立立社會福利慈善事業基金會（附設哈拿之家）",
+          copyCorpName: "財團法人家立立社會福利慈善事業基金會",
+          district: "臺東縣臺東市",
+          distanceKm: 148.0,
+          distanceText: "距三民區約 148.0 公里",
+          category: "法定收出養媒合機構",
+          rating: "衛福部核准收出養媒合機構",
+          ratingGroup: "衛福部核准收出養媒合機構",
+          isExcellentRating: false,
+          sponsorshipSystem: "法定收出養媒合許可",
+          isLowVisibility: true,
+          visibilityLabel: "低能見度優先",
+          description: "花東地區唯一核准收出養媒合機構，專注偏鄉 0 至 2 歲棄嬰與失依兒庇護。",
+          loveCodes: [],
+          riskNote: "",
+          factNote: ""
+        },
+        {
+          rank: "#11",
+          fullName: "財團法人南投縣私立南投仁愛之家附設育幼所",
+          copyCorpName: "財團法人南投縣私立南投仁愛之家",
+          district: "南投縣南投市",
+          distanceKm: 168.0,
+          distanceText: "距三民區約 168.0 公里",
+          category: "偏鄉、離島與非六都安置",
+          rating: "地方與聯合評鑑績優",
+          ratingGroup: "地方與聯合評鑑績優／自律聯盟檢核",
+          isExcellentRating: false,
+          sponsorshipSystem: "去識別化群體助養",
+          isLowVisibility: true,
+          visibilityLabel: "低能見度優先",
+          description: "南投山區與非六都弱勢家庭兒少安置。",
+          loveCodes: [],
+          riskNote: "",
+          factNote: ""
+        },
+        {
+          rank: "#12",
+          fullName: "財團法人台中市私立慈光社會福利慈善事業基金會附設台中市私立慈馨少年家園",
+          copyCorpName: "財團法人台中市私立慈光社會福利慈善事業基金會附設台中市私立慈馨少年家園",
+          district: "臺中市太平區",
+          distanceKm: 192.0,
+          distanceText: "距三民區約 192.0 公里",
+          category: "青少年專屬安置與自立",
+          rating: "衛福部聯合評鑑優等",
+          ratingGroup: "衛福部聯合評鑑優等",
+          isExcellentRating: true,
+          sponsorshipSystem: "去識別化群體助養",
+          isLowVisibility: true,
+          visibilityLabel: "低能見度優先",
+          description: "專收 12 至 18 歲青少年，著重創傷諮商、中餐證照培訓與離院自立準備。",
+          loveCodes: [
+            { label: "愛心碼", code: "1177" }
+          ],
+          riskNote: "",
+          factNote: ""
+        },
+        {
+          rank: "#13",
+          fullName: "財團法人台中市私立張秀菊社會福利慈善事業基金會附設奇歷兒少之家",
+          copyCorpName: "財團法人台中市私立張秀菊社會福利慈善事業基金會",
+          district: "臺中市石岡區",
+          distanceKm: 212.0,
+          distanceText: "距三民區約 212.0 公里",
+          category: "青少年專屬安置與自立",
+          rating: "地方與聯合評鑑績優",
+          ratingGroup: "地方與聯合評鑑績優／自律聯盟檢核",
+          isExcellentRating: false,
+          sponsorshipSystem: "去識別化群體助養",
+          isLowVisibility: true,
+          visibilityLabel: "低能見度優先",
+          description: "位於臺中山城，結合山野體驗教育與職涯檢定輔導國高中安置青少年。",
+          loveCodes: [
+            { label: "母體基金會", code: "303" }
+          ],
+          riskNote: "",
+          factNote: ""
+        },
+        {
+          rank: "#14",
+          fullName: "財團法人台灣兒童暨家庭扶助基金會附設澎湖縣私立家扶希望學園",
+          copyCorpName: "財團法人台灣兒童暨家庭扶助基金會附設澎湖縣私立家扶希望學園",
+          district: "澎湖縣馬公市",
+          distanceKm: 215.0,
+          distanceText: "距三民區約 215 公里（跨海）",
+          category: "偏鄉、離島與非六都安置",
+          rating: "衛福部聯合評鑑甲等",
+          ratingGroup: "衛福部聯合評鑑甲等",
+          isExcellentRating: false,
+          sponsorshipSystem: "去識別化群體助養",
+          isLowVisibility: true,
+          visibilityLabel: "低能見度優先",
+          description: "澎湖離島唯一民間兒少安置機構，提供受虐失依兒少創傷復原與就學輔導。",
+          loveCodes: [
+            { label: "愛心碼", code: "5875" }
+          ],
+          riskNote: "",
+          factNote: ""
+        },
+        {
+          rank: "#15",
+          fullName: "財團法人台灣省天主教會新竹教區附設新竹縣私立聖方濟兒少中心",
+          copyCorpName: "財團法人台灣省天主教會新竹教區",
+          district: "新竹縣關西鎮",
+          distanceKm: 285.0,
+          distanceText: "距三民區約 285.0 公里",
+          category: "偏鄉、離島與非六都安置",
+          rating: "衛福部聯合評鑑優等",
+          ratingGroup: "衛福部聯合評鑑優等",
+          isExcellentRating: true,
+          sponsorshipSystem: "去識別化群體助養",
+          isLowVisibility: true,
+          visibilityLabel: "低能見度優先",
+          description: "新竹鄉鎮 0 至 18 歲受虐失依兒少小家庭式照顧與離院自立培訓。",
+          loveCodes: [],
+          riskNote: "",
+          factNote: ""
+        },
+        {
+          rank: "#16",
+          fullName: "財團法人桃園市私立藍迪兒童之家",
+          copyCorpName: "財團法人桃園市私立藍迪兒童之家",
+          district: "桃園市大園區",
+          distanceKm: 315.0,
+          distanceText: "距三民區約 315.0 公里",
+          category: "六都都會與跨齡安置",
+          rating: "衛福部聯合評鑑優等",
+          ratingGroup: "衛福部聯合評鑑優等",
+          isExcellentRating: true,
+          sponsorshipSystem: "分齡助養制",
+          isLowVisibility: false,
+          visibilityLabel: "能見度：北區知名度較高",
+          description: "受虐及家庭重大變故兒少保護性安置，專注創傷復原與青少年自立培訓。",
+          loveCodes: [],
+          riskNote: "",
+          factNote: ""
+        },
+        {
+          rank: "#17",
+          fullName: "財團法人天主教福利會（附設約納家園）",
+          copyCorpName: "財團法人天主教福利會",
+          district: "新北市新店區",
+          distanceKm: 342.0,
+          distanceText: "距三民區約 342.0 公里",
+          category: "法定收出養媒合機構",
+          rating: "衛福部核准收出養媒合機構",
+          ratingGroup: "衛福部核准收出養媒合機構",
+          isExcellentRating: false,
+          sponsorshipSystem: "法定收出養媒合許可",
+          isLowVisibility: true,
+          visibilityLabel: "低能見度優先",
+          description: "北部未婚懷孕婦女安置、嬰幼兒短期庇護與國內外收出養媒合服務。",
+          loveCodes: [],
+          riskNote: "",
+          factNote: ""
+        },
+        {
+          rank: "#18",
+          fullName: "社團法人中華育幼機構兒童關懷協會（CCSA）",
+          copyCorpName: "社團法人中華育幼機構兒童關懷協會",
+          district: "臺北市大安區",
+          distanceKm: 348.0,
+          distanceText: "距三民區約 348.0 公里",
+          category: "青少年專屬安置與自立",
+          rating: "台灣公益團體自律聯盟常務監事團體",
+          ratingGroup: "地方與聯合評鑑績優／自律聯盟檢核",
+          isExcellentRating: false,
+          sponsorshipSystem: "去識別化群體助養",
+          isLowVisibility: true,
+          visibilityLabel: "低能見度優先",
+          description: "專責協助全臺 15 至 23 歲離院自立少年之租屋補助、就業輔導與心理追蹤。",
+          loveCodes: [
+            { label: "愛心碼", code: "1717" }
+          ],
+          riskNote: "",
+          factNote: ""
+        },
+        {
+          rank: "#19",
+          fullName: "財團法人忠義社會福利事業基金會（附設忠義育幼院／收出養媒合）",
+          copyCorpName: "財團法人忠義社會福利事業基金會",
+          district: "臺北市文山區",
+          distanceKm: 349.0,
+          distanceText: "距三民區約 349.0 公里",
+          category: "法定收出養媒合機構",
+          rating: "衛福部聯合評鑑優等／核准收出養媒合機構",
+          ratingGroup: "衛福部聯合評鑑優等",
+          isExcellentRating: true,
+          sponsorshipSystem: "法定收出養媒合許可",
+          isLowVisibility: false,
+          visibilityLabel: "能見度：全國知名 · 雙重資格：聯合評鑑優等＋合法收出養",
+          description: "營運逾七十年之失依兒少安置機構，兼具法定收出養媒合許可與蒲公英助養支持。",
+          loveCodes: [
+            { label: "愛心碼", code: "25999" }
+          ],
+          riskNote: "",
+          factNote: "公開事實佐證：依《司法院釋字第748號解釋施行法》受理同性配偶收養申請，並公開提供同志家庭收養諮詢與準備教育課程。"
+        },
+        {
+          rank: "#20",
+          fullName: "財團法人宜蘭縣私立慈懷社會福利基金會附設私立慈懷園",
+          copyCorpName: "財團法人宜蘭縣私立慈懷社會福利基金會附設私立慈懷園",
+          district: "宜蘭縣員山鄉",
+          distanceKm: 392.0,
+          distanceText: "距三民區約 392.0 公里",
+          category: "青少年專屬安置與自立",
+          rating: "衛福部聯合評鑑甲等",
+          ratingGroup: "衛福部聯合評鑑甲等",
+          isExcellentRating: false,
+          sponsorshipSystem: "去識別化群體助養",
+          isLowVisibility: true,
+          visibilityLabel: "低能見度優先",
+          description: "採中途之家與小家庭照顧模式，輔導受虐、中輟與危機青少年重建就學動機。",
+          loveCodes: [
+            { label: "愛心碼", code: "8591" }
+          ],
+          riskNote: "",
+          factNote: ""
+        },
+        {
+          rank: "#21",
+          fullName: "財團法人宜蘭縣私立佛教幸夫社會福利慈善事業基金會附設幸夫愛兒園",
+          copyCorpName: "財團法人宜蘭縣私立佛教幸夫社會福利慈善事業基金會",
+          district: "宜蘭縣冬山鄉",
+          distanceKm: 396.0,
+          distanceText: "距三民區約 396.0 公里",
+          category: "偏鄉、離島與非六都安置",
+          rating: "衛福部聯合評鑑優等",
+          ratingGroup: "衛福部聯合評鑑優等",
+          isExcellentRating: true,
+          sponsorshipSystem: "去識別化群體助養",
+          isLowVisibility: true,
+          visibilityLabel: "低能見度優先",
+          description: "採 6 至 8 人小家庭式教養，建置完整心理支持系統照顧宜蘭失依兒少。",
+          loveCodes: [],
+          riskNote: "",
+          factNote: ""
+        },
+        {
+          rank: "#22",
+          fullName: "財團法人宜蘭縣私立神愛兒童之家",
+          copyCorpName: "財團法人宜蘭縣私立神愛兒童之家",
+          district: "宜蘭縣冬山鄉",
+          distanceKm: 397.0,
+          distanceText: "距三民區約 397.0 公里",
+          category: "法定收出養媒合機構",
+          rating: "衛福部核准收出養媒合機構",
+          ratingGroup: "衛福部核准收出養媒合機構",
+          isExcellentRating: false,
+          sponsorshipSystem: "法定收出養媒合許可",
+          isLowVisibility: true,
+          visibilityLabel: "低能見度優先",
+          description: "宜蘭在地失依兒少安置與衛福部核准之國內外收出養媒合服務機構。",
+          loveCodes: [],
+          riskNote: "",
+          factNote: ""
+        }
+      ];
+
+      /* 應用程式狀態 */
+      var state = {
+        viewMode: "distance",
+        searchQuery: "",
+        onlyNear: false,
+        onlyAdoption: false,
+        onlyLowVis: false,
+        sponsorshipFilter: "all",
+        categoryFilter: "all"
+      };
+
+      var toastTimer = null;
+
+      /* ========================================================================
+         2. 安全 HTML 轉義與雙重剪貼簿備援（相容本機與 Google Sites 沙盒 iframe）
+         ======================================================================== */
+      function esc(val) {
+        var s = String(val == null ? "" : val);
+        return s
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function showToast(msg) {
+        var el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = String(msg || "");
+        el.classList.add("is-visible");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.remove("is-visible");
+        }, 2200);
+      }
+
+      function execCommandCopyFallback(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        ta.style.left = "-9999px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        var ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function setBtnCopiedState(btnEl) {
+        if (!btnEl) return;
+        if (!btnEl.getAttribute("data-orig-html")) {
+          btnEl.setAttribute("data-orig-html", btnEl.innerHTML);
+        }
+        btnEl.innerHTML = COPY_ICON_SVG + "<span>已複製！</span>";
+        btnEl.classList.add("is-copied");
+        setTimeout(function () {
+          var orig = btnEl.getAttribute("data-orig-html");
+          if (orig) btnEl.innerHTML = orig;
+          btnEl.classList.remove("is-copied");
+        }, 1800);
+      }
+
+      function copyTextSafe(text, label, btnEl) {
+        var targetText = String(text || "").trim();
+        if (!targetText) return;
+        var notice = "已複製" + (label ? label + "：" : "：") + targetText;
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+          navigator.clipboard.writeText(targetText)
+            .then(function () {
+              setBtnCopiedState(btnEl);
+              showToast(notice);
+            })
+            .catch(function () {
+              if (execCommandCopyFallback(targetText)) {
+                setBtnCopiedState(btnEl);
+                showToast(notice);
+              } else {
+                showToast("瀏覽器限制自動複製，請直接反白選取複製");
+              }
+            });
+        } else {
+          if (execCommandCopyFallback(targetText)) {
+            setBtnCopiedState(btnEl);
+            showToast(notice);
+          } else {
+            showToast("瀏覽器限制自動複製，請直接反白選取複製");
+          }
+        }
+      }
+
+      /* ========================================================================
+         3. 多維度篩選器
+         ======================================================================== */
+      function getFilteredList() {
+        var q = (state.searchQuery || "").trim().toLowerCase();
+
+        return INSTITUTIONS.filter(function (item) {
+          if (state.onlyNear && !(Number(item.distanceKm) <= 50)) {
+            return false;
+          }
+          if (state.onlyAdoption && item.category !== "法定收出養媒合機構") {
+            return false;
+          }
+          if (state.onlyLowVis && !item.isLowVisibility) {
+            return false;
+          }
+          if (state.sponsorshipFilter !== "all" && state.sponsorshipFilter !== "去識別化群體助養" && item.sponsorshipSystem !== state.sponsorshipFilter) {
+            return false;
+          }
+          if (state.categoryFilter !== "all" && item.category !== state.categoryFilter) {
+            return false;
+          }
+          if (q) {
+            var codeStr = (item.loveCodes || []).map(function (c) {
+              return (c.label || "") + " " + (c.code || "");
+            }).join(" ");
+
+            var haystack = [
+              item.rank || "",
+              item.fullName || "",
+              item.copyCorpName || "",
+              item.district || "",
+              item.distanceText || "",
+              item.category || "",
+              item.rating || "",
+              item.sponsorshipSystem || "",
+              item.visibilityLabel || "",
+              item.description || "",
+              codeStr,
+              item.riskNote || "",
+              item.factNote || ""
+            ].join(" ").toLowerCase();
+
+            if (haystack.indexOf(q) === -1) {
+              return false;
+            }
+          }
+          return true;
+        }).sort(function (a, b) {
+          return (Number(a.distanceKm) || 0) - (Number(b.distanceKm) || 0);
+        });
+      }
+
+      /* ========================================================================
+         4. 單張機構卡片 HTML 生成器
+         ======================================================================== */
+      function getSysBadgeModifier(sys) {
+        if (sys === "法定收出養媒合許可") return "is-rose";
+        if (sys === "個別認養人制") return "is-amber";
+        if (sys === "分齡助養制") return "is-indigo";
+        return "is-teal";
+      }
+
+      function getSysBadgePrefix(sys) {
+        return sys === "法定收出養媒合許可" ? "🛡️ " : "● ";
+      }
+
+      function renderCard(item) {
+        var isExcellent = Boolean(item.isExcellentRating);
+        var cardClass = isExcellent ? "inst-card is-excellent" : "inst-card";
+        var ratingClass = isExcellent ? "rating-badge is-excellent" : "rating-badge is-standard";
+        var sysMod = getSysBadgeModifier(item.sponsorshipSystem);
+        var sysPrefix = getSysBadgePrefix(item.sponsorshipSystem);
+
+        var visBadgeHTML = item.isLowVisibility
+          ? '<span class="vis-badge is-low">● ' + esc(item.visibilityLabel) + "</span>"
+          : '<span class="vis-badge is-normal">' + esc(item.visibilityLabel) + "</span>";
+
+        var riskHTML = (item.riskNote || "").trim()
+          ? '<div class="card-risk-box">' +
+              '<span class="callout-icon" aria-hidden="true">⚠️</span>' +
+              "<span>" + esc(item.riskNote) + "</span>" +
+            "</div>"
+          : "";
+
+        /* 僅限具備確定公開事實佐證之 4 間機構顯示；其餘 18 間完全不加任何額外區塊或標籤 */
+        var factHTML = (item.factNote || "").trim()
+          ? '<div class="card-fact-box">' +
+              '<span class="callout-icon" aria-hidden="true">ℹ️</span>' +
+              "<span>" + esc(item.factNote) + "</span>" +
+            "</div>"
+          : "";
+
+        /* 卡片底部雙層愛心碼與複製按鈕 */
+        var codes = Array.isArray(item.loveCodes) ? item.loveCodes : [];
+        var footerInnerHTML = "";
+
+        if (codes.length > 0) {
+          var pillsHTML = codes.map(function (c) {
+            return (
+              '<div class="code-display-pill">' +
+                '<span class="code-pill-label">' + esc(c.label) + "</span>" +
+                '<span class="code-pill-num tabular-nums">' + esc(c.code) + "</span>" +
+              "</div>"
+            );
+          }).join("");
+
+          var copyBtnsHTML = "";
+          if (codes.length === 1) {
+            var single = codes[0];
+            copyBtnsHTML =
+              '<button type="button" class="btn-action-copy btn-teal-solid" data-copy="' + esc(single.code) + '" data-label="愛心碼">' +
+                COPY_ICON_SVG + "<span>複製愛心碼</span>" +
+              "</button>" +
+              '<button type="button" class="btn-action-copy btn-ghost-corp" data-copy="' + esc(item.copyCorpName) + '" data-label="法人全名">' +
+                COPY_ICON_SVG + "<span>複製法人全名</span>" +
+              "</button>";
+          } else {
+            copyBtnsHTML = codes.map(function (c) {
+              return (
+                '<button type="button" class="btn-action-copy btn-teal-solid" data-copy="' + esc(c.code) + '" data-label="愛心碼（' + esc(c.label) + '）">' +
+                  COPY_ICON_SVG + "<span>複製愛心碼（" + esc(c.label) + "）</span>" +
+                "</button>"
+              );
+            }).join("");
+          }
+
+          footerInnerHTML =
+            '<div class="code-pills-row">' + pillsHTML + "</div>" +
+            '<div class="action-btns-row">' + copyBtnsHTML + "</div>";
+        } else {
+          var noCodeHint = item.copyCorpName !== item.fullName
+            ? "無短碼（請以「" + item.copyCorpName + "」檢索）"
+            : "無短碼（請以法人全名檢索）";
+
+          footerInnerHTML =
+            '<div class="no-code-row">' +
+              '<span class="no-code-label">愛心碼：</span>' +
+              '<span class="no-code-pill">' + esc(noCodeHint) + "</span>" +
+            "</div>" +
+            '<div class="action-btns-row">' +
+              '<button type="button" class="btn-action-copy btn-orange-solid" data-copy="' + esc(item.copyCorpName) + '" data-label="法人全名">' +
+                COPY_ICON_SVG + "<span>複製法人全名</span>" +
+              "</button>" +
+            "</div>";
+        }
+
+        return (
+          '<article class="' + cardClass + '">' +
+            '<div class="card-main">' +
+              '<div class="card-top-bar">' +
+                '<div class="card-top-left">' +
+                  '<span class="rank-num tabular-nums">' + esc(item.rank) + "</span>" +
+                  '<span class="district-pill">' + esc(item.district) + "</span>" +
+                  '<span class="distance-pill tabular-nums">📍 ' + esc(item.distanceText) + "</span>" +
+                "</div>" +
+                '<span class="category-pill">' + esc(item.category) + "</span>" +
+              "</div>" +
+
+              '<h3 class="card-title">' + esc(item.fullName) + "</h3>" +
+
+              '<div class="rating-row">' +
+                '<span class="' + ratingClass + '">' + esc(item.rating) + "</span>" +
+              "</div>" +
+
+              '<div class="badges-row">' +
+                '<span class="sys-badge ' + sysMod + '">' + sysPrefix + esc(item.sponsorshipSystem) + "</span>" +
+                visBadgeHTML +
+              "</div>" +
+
+              '<p class="card-desc">' + esc(item.description) + "</p>" +
+              riskHTML +
+              factHTML +
+            "</div>" +
+
+            '<div class="card-footer">' +
+              footerInnerHTML +
+            "</div>" +
+          "</article>"
+        );
+      }
+
+      /* ========================================================================
+         5. 完整總表檢視 HTML 生成器
+         ======================================================================== */
+      function renderSummaryTable(list) {
+        var rowsHTML = list.map(function (item) {
+          var codes = Array.isArray(item.loveCodes) ? item.loveCodes : [];
+          var codeColHTML = codes.length > 0
+            ? codes.map(function (c) {
+                return (
+                  '<div style="margin-bottom:4px;">' +
+                    '<strong style="color:#0f766e;" class="tabular-nums">' + esc(c.code) + "</strong>" +
+                    '<span style="font-size:0.75rem;color:#78716c;">（' + esc(c.label) + "）</span>" +
+                  "</div>"
+                );
+              }).join("")
+            : '<span style="font-size:0.76rem;color:#78716c;">無短碼（用全名）</span>';
+
+          var actionBtnHTML = codes.length > 0
+            ? '<button type="button" class="btn-action-copy btn-teal-solid" style="padding:5px 10px;font-size:0.76rem;" data-copy="' + esc(codes[0].code) + '" data-label="愛心碼">複製 ' + esc(codes[0].code) + "</button>"
+            : '<button type="button" class="btn-action-copy btn-orange-solid" style="padding:5px 10px;font-size:0.76rem;" data-copy="' + esc(item.copyCorpName) + '" data-label="法人全名">複製全名</button>';
+
+          var extraNote = "";
+          if (item.riskNote) extraNote += '<div style="margin-top:4px;color:#854d0e;font-size:0.76rem;">⚠️ ' + esc(item.riskNote) + "</div>";
+          if (item.factNote) extraNote += '<div style="margin-top:4px;color:#0c4a6e;font-size:0.76rem;">ℹ️ ' + esc(item.factNote) + "</div>";
+
+          return (
+            "<tr>" +
+              '<td class="tabular-nums" style="white-space:nowrap;"><strong>' + esc(item.rank) + "</strong><br/><span style='font-size:0.75rem;color:#0f766e;'>" + esc(item.distanceText) + "</span></td>" +
+              "<td><strong style='color:#1c1917;'>" + esc(item.fullName) + "</strong><div style='font-size:0.76rem;color:#78716c;margin-top:2px;'>" + esc(item.district) + "｜" + esc(item.category) + "</div>" + extraNote + "</td>" +
+              "<td>" + esc(item.rating) + "</td>" +
+              "<td>" + esc(item.sponsorshipSystem) + "</td>" +
+              "<td>" + codeColHTML + "</td>" +
+              "<td style='white-space:nowrap;'>" + actionBtnHTML + "</td>" +
+            "</tr>"
+          );
+        }).join("");
+
+        return (
+          '<div class="table-wrapper">' +
+            '<table class="summary-table">' +
+              "<thead>" +
+                "<tr>" +
+                  "<th>序號／距離</th>" +
+                  "<th>機構法人全名與地區</th>" +
+                  "<th>官方評等／許可</th>" +
+                  "<th>助養／收養制度</th>" +
+                  "<th>發票愛心碼</th>" +
+                  "<th>快速複製</th>" +
+                "</tr>" +
+              "</thead>" +
+              "<tbody>" + rowsHTML + "</tbody>" +
+            "</table>" +
+          "</div>"
+        );
+      }
+
+      /* ========================================================================
+         6. 主畫面渲染器
+         ======================================================================== */
+      function render() {
+        var root = document.getElementById("content-root");
+        var statusEl = document.getElementById("live-status");
+        if (!root) return;
+
+        var list = getFilteredList();
+
+        if (statusEl) {
+          statusEl.innerHTML =
+            '<span><span class="live-dot"></span>目前顯示 <strong class="live-count-strong tabular-nums">' +
+            list.length +
+            '</strong> / <span class="tabular-nums">' +
+            INSTITUTIONS.length +
+            "</span> 間機構</span>";
+        }
+
+        if (list.length === 0) {
+          root.innerHTML =
+            '<div class="empty-state">' +
+              '<p style="margin:0 0 8px;font-weight:800;color:#1c1917;">找不到符合目前條件的機構</p>' +
+              '<p style="margin:0 0 16px;font-size:0.86rem;">請嘗試取消部分篩選條件或清除搜尋關鍵字。</p>' +
+              '<button type="button" class="btn-reset" id="btn-empty-reset">重設所有篩選條件</button>' +
+            "</div>";
+          return;
+        }
+
+        if (state.viewMode === "distance") {
+          root.innerHTML = '<div class="cards-grid">' + list.map(renderCard).join("") + "</div>";
+          return;
+        }
+
+        if (state.viewMode === "table") {
+          root.innerHTML = renderSummaryTable(list);
+          return;
+        }
+
+        var groups = [];
+        var field = "";
+
+        if (state.viewMode === "category") {
+          field = "category";
+          groups = [
+            "法定收出養媒合機構",
+            "偏鄉、離島與非六都安置",
+            "青少年專屬安置與自立",
+            "六都都會與跨齡安置"
+          ];
+        } else {
+          field = "ratingGroup";
+          groups = [
+            "衛福部核准收出養媒合機構",
+            "衛福部聯合評鑑優等",
+            "衛福部聯合評鑑甲等",
+            "地方與聯合評鑑績優／自律聯盟檢核"
+          ];
+        }
+
+        root.innerHTML = groups.map(function (grp) {
+          var subList = list.filter(function (item) {
+            return item[field] === grp;
+          });
+          if (subList.length === 0) return "";
+
+          return (
+            '<section class="group-section">' +
+              '<div class="group-header">' +
+                '<h2 class="group-title">' + esc(grp) + "</h2>" +
+                '<span class="group-count-badge tabular-nums">' + subList.length + " 間</span>" +
+              "</div>" +
+              '<div class="cards-grid">' + subList.map(renderCard).join("") + "</div>" +
+            "</section>"
+          );
+        }).join("");
+      }
+
+      function resetFilters() {
+        state.searchQuery = "";
+        state.onlyNear = false;
+        state.onlyAdoption = false;
+        state.onlyLowVis = false;
+        state.sponsorshipFilter = "all";
+        state.categoryFilter = "all";
+
+        var searchEl = document.getElementById("input-search");
+        var clearEl = document.getElementById("btn-clear-search");
+        var nearEl = document.getElementById("chk-near");
+        var adoptEl = document.getElementById("chk-adoption");
+        var lowEl = document.getElementById("chk-low-vis");
+        var sponEl = document.getElementById("select-sponsorship");
+        var catEl = document.getElementById("select-category");
+
+        if (searchEl) searchEl.value = "";
+        if (clearEl) clearEl.classList.remove("is-visible");
+        if (nearEl) nearEl.checked = false;
+        if (adoptEl) adoptEl.checked = false;
+        if (lowEl) lowEl.checked = false;
+        if (sponEl) sponEl.value = "all";
+        if (catEl) catEl.value = "all";
+
+        render();
+      }
+
+      /* ========================================================================
+         7. 初始化與事件綁定
+         ======================================================================== */
+      function init() {
+        var toggleGuideBtn = document.getElementById("btn-toggle-guide");
+        var guideBody = document.getElementById("guide-body");
+        if (toggleGuideBtn && guideBody) {
+          toggleGuideBtn.addEventListener("click", function () {
+            var collapsed = guideBody.classList.toggle("is-collapsed");
+            toggleGuideBtn.setAttribute("aria-expanded", String(!collapsed));
+            toggleGuideBtn.textContent = collapsed ? "展開說明 ▼" : "收合說明 ▲";
+          });
+        }
+
+        var tabBtns = document.querySelectorAll(".view-tab-btn");
+        for (var i = 0; i < tabBtns.length; i++) {
+          tabBtns[i].addEventListener("click", function () {
+            state.viewMode = this.getAttribute("data-view") || "distance";
+            for (var j = 0; j < tabBtns.length; j++) {
+              var active = tabBtns[j] === this;
+              tabBtns[j].classList.toggle("is-active", active);
+              tabBtns[j].setAttribute("aria-selected", String(active));
+            }
+            render();
+          });
+        }
+
+        var searchInput = document.getElementById("input-search");
+        var clearSearchBtn = document.getElementById("btn-clear-search");
+        if (searchInput) {
+          searchInput.addEventListener("input", function () {
+            state.searchQuery = this.value || "";
+            if (clearSearchBtn) {
+              clearSearchBtn.classList.toggle("is-visible", state.searchQuery.trim().length > 0);
+            }
+            render();
+          });
+        }
+
+        if (clearSearchBtn && searchInput) {
+          clearSearchBtn.addEventListener("click", function () {
+            searchInput.value = "";
+            state.searchQuery = "";
+            clearSearchBtn.classList.remove("is-visible");
+            render();
+            searchInput.focus();
+          });
+        }
+
+        var chkNear = document.getElementById("chk-near");
+        if (chkNear) {
+          chkNear.addEventListener("change", function () {
+            state.onlyNear = Boolean(this.checked);
+            render();
+          });
+        }
+
+        var chkAdoption = document.getElementById("chk-adoption");
+        if (chkAdoption) {
+          chkAdoption.addEventListener("change", function () {
+            state.onlyAdoption = Boolean(this.checked);
+            render();
+          });
+        }
+
+        var chkLowVis = document.getElementById("chk-low-vis");
+        if (chkLowVis) {
+          chkLowVis.addEventListener("change", function () {
+            state.onlyLowVis = Boolean(this.checked);
+            render();
+          });
+        }
+
+        var selectSpon = document.getElementById("select-sponsorship");
+        if (selectSpon) {
+          selectSpon.addEventListener("change", function () {
+            state.sponsorshipFilter = this.value || "all";
+            render();
+          });
+        }
+
+        var selectCat = document.getElementById("select-category");
+        if (selectCat) {
+          selectCat.addEventListener("change", function () {
+            state.categoryFilter = this.value || "all";
+            render();
+          });
+        }
+
+        var resetBtn = document.getElementById("btn-reset");
+        if (resetBtn) {
+          resetBtn.addEventListener("click", resetFilters);
+        }
+
+        document.addEventListener("click", function (e) {
+          var target = e.target;
+          if (!target || typeof target.closest !== "function") return;
+
+          var copyBtn = target.closest("[data-copy]");
+          if (copyBtn) {
+            var val = copyBtn.getAttribute("data-copy") || "";
+            var lbl = copyBtn.getAttribute("data-label") || "";
+            copyTextSafe(val, lbl, copyBtn);
+            return;
+          }
+
+          if (target.id === "btn-empty-reset") {
+            resetFilters();
+          }
+        });
+
+        render();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
